@@ -1,0 +1,1427 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABSTRACT — Beyond Reality</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#08080c;
+ --white:#f7f6f2;
+ --muted:#aaa8b3;
+ --pink:#ff477e;
+ --orange:#ff8743;
+ --blue:#537dff;
+ --purple:#a77bff;
+ --yellow:#f9d75b;
+ --line:#ffffff22;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Manrope,sans-serif;
+ overflow:hidden;
+ width:100%;
+ height:100vh;
+}
+
+button{font-family:inherit}
+
+::selection{background:#a77bff;color:white}
+
+/* BACKGROUND */
+
+.background{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(ellipse at 10% 20%,#4b1b7130,transparent 45%),
+ radial-gradient(ellipse at 90% 85%,#142c7135,transparent 45%),
+ #08080c;
+}
+
+.glow{
+ position:fixed;
+ width:500px;
+ height:500px;
+ border-radius:50%;
+ filter:blur(130px);
+ opacity:.25;
+ pointer-events:none;
+ z-index:-1;
+ animation:glowMove 16s ease-in-out infinite alternate;
+}
+.glow.one{background:#a22bff;top:-300px;left:-150px}
+.glow.two{background:#ff386f;bottom:-350px;right:-100px;animation-delay:-5s}
+.glow.three{background:#2768ff;top:40%;left:50%;animation-delay:-9s}
+
+@keyframes glowMove{
+ from{transform:translate(0,0)}
+ to{transform:translate(130px,90px)}
+}
+
+.grain{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:30;
+ opacity:.045;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+
+.header{
+ position:fixed;
+ z-index:100;
+ top:0;left:0;
+ width:100%;
+ height:68px;
+ padding:0 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #ffffff15;
+ background:#09090dc9;
+ backdrop-filter:blur(25px);
+}
+
+.logo{
+ font-family:"Space Grotesk",sans-serif;
+ font-size:16px;
+ font-weight:700;
+ letter-spacing:3px;
+}
+.logo span{color:var(--pink)}
+
+.header-center{
+ color:#777580;
+ font-size:9px;
+ letter-spacing:4px;
+}
+
+.header-right{
+ font-size:10px;
+ color:#777580;
+ letter-spacing:2px;
+}
+
+/* SLIDES */
+
+.slide{
+ position:absolute;
+ inset:0;
+ padding:100px 8% 90px;
+ display:flex;
+ align-items:center;
+ overflow-y:auto;
+ visibility:hidden;
+ opacity:0;
+ transform:translateY(18px) scale(.99);
+ transition:opacity .65s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.slide.active{
+ visibility:visible;
+ opacity:1;
+ transform:translateY(0) scale(1);
+ z-index:2;
+}
+
+.content{
+ width:100%;
+ max-width:1400px;
+ margin:auto;
+}
+
+.eyebrow{
+ color:var(--pink);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:5px;
+ margin-bottom:23px;
+}
+
+h1,h2,h3{
+ font-family:"Space Grotesk",sans-serif;
+ letter-spacing:-.065em;
+}
+
+h1{
+ font-size:clamp(65px,12vw,160px);
+ line-height:.83;
+ font-weight:700;
+}
+
+h2{
+ font-size:clamp(43px,7vw,90px);
+ line-height:.98;
+ font-weight:700;
+}
+
+h3{
+ font-size:24px;
+ line-height:1.15;
+}
+
+.gradient{
+ background:linear-gradient(100deg,#ff477e,#ff9b52,#f9d75b);
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+}
+
+.gradient-blue{
+ background:linear-gradient(100deg,#61b6ff,#a77bff,#ff78bb);
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+}
+
+.description{
+ max-width:600px;
+ color:#aaa8b3;
+ font-size:14px;
+ font-weight:400;
+ line-height:1.95;
+ margin-top:25px;
+}
+
+.line{
+ width:45px;
+ height:3px;
+ background:linear-gradient(90deg,var(--pink),var(--orange));
+ margin:25px 0;
+}
+
+.reveal{
+ opacity:0;
+ transform:translateY(25px);
+ transition:opacity .8s,transform .8s;
+}
+.active .reveal{
+ opacity:1;
+ transform:translateY(0);
+}
+.active .delay1{transition-delay:.12s}
+.active .delay2{transition-delay:.24s}
+.active .delay3{transition-delay:.36s}
+.active .delay4{transition-delay:.48s}
+
+/* SLIDE 1 */
+
+.cover{
+ text-align:center;
+}
+
+.cover .eyebrow{
+ color:#ff9e70;
+}
+
+.cover h1{
+ font-size:clamp(75px,14vw,185px);
+}
+
+.cover-sub{
+ margin:25px auto;
+ max-width:550px;
+ color:#aaa8b3;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.cover-art{
+ height:220px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.cover-art .ring{
+ position:absolute;
+ width:200px;
+ height:200px;
+ border:1px solid #ffffff45;
+ border-radius:50%;
+ animation:rotate 18s linear infinite;
+}
+
+.cover-art .ring:after{
+ content:"";
+ position:absolute;
+ width:12px;
+ height:12px;
+ border-radius:50%;
+ background:var(--yellow);
+ top:20px;
+ left:30px;
+ box-shadow:0 0 25px var(--yellow);
+}
+
+.cover-art .sphere{
+ width:145px;
+ height:145px;
+ border-radius:50%;
+ background:conic-gradient(from 50deg,#ff477e,#ff9e43,#f9d75b,#537dff,#a77bff,#ff477e);
+ box-shadow:0 0 70px #ff477e40;
+ animation:float 5s ease-in-out infinite;
+}
+
+.cover-art .sphere:after{
+ content:"";
+ display:block;
+ position:absolute;
+ width:65px;
+ height:65px;
+ margin:40px;
+ border-radius:50%;
+ background:#08080c;
+}
+
+.cover-tag{
+ display:inline-block;
+ padding:12px 20px;
+ border:1px solid #ffffff35;
+ border-radius:40px;
+ color:#c7c3ce;
+ font-size:9px;
+ letter-spacing:3px;
+}
+
+/* SLIDE 2 */
+
+.question{
+ max-width:1050px;
+}
+
+.question .huge{
+ font-family:"Space Grotesk";
+ font-size:clamp(100px,20vw,250px);
+ font-weight:700;
+ letter-spacing:-.12em;
+ line-height:.8;
+ color:transparent;
+ -webkit-text-stroke:1px #ffffff35;
+}
+
+.question h2{margin-top:15px}
+
+.question-art{
+ position:absolute;
+ right:7%;
+ bottom:5%;
+ width:250px;
+ height:250px;
+ pointer-events:none;
+}
+
+.question-art div{
+ position:absolute;
+ border-radius:50%;
+}
+.question-art .q1{
+ width:180px;height:180px;
+ background:linear-gradient(130deg,#ff477e,#ff8d46);
+}
+.question-art .q2{
+ width:140px;height:140px;
+ background:linear-gradient(130deg,#537dff,#a77bff);
+ right:0;bottom:0;
+ mix-blend-mode:screen;
+}
+.question-art .q3{
+ width:80px;height:80px;
+ background:var(--yellow);
+ top:20px;right:20px;
+}
+
+/* SLIDE 3 */
+
+.two-col{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:60px;
+}
+
+.art-panel{
+ position:relative;
+ min-height:440px;
+ background:#15121e;
+ border:1px solid #ffffff18;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.art-panel:before{
+ content:"";
+ position:absolute;
+ width:350px;
+ height:350px;
+ background:#913aff55;
+ filter:blur(90px);
+ border-radius:50%;
+}
+
+.painting{
+ width:300px;
+ height:355px;
+ position:relative;
+ background:#eee8dc;
+ overflow:hidden;
+ box-shadow:0 30px 70px #0008;
+ transform:rotate(-4deg);
+ transition:.5s;
+}
+.painting:hover{transform:rotate(0) scale(1.04)}
+
+.painting .p1{
+ position:absolute;
+ width:180px;height:180px;
+ border-radius:50%;
+ background:#ec4538;
+ top:25px;left:20px;
+}
+.painting .p2{
+ position:absolute;
+ width:160px;height:160px;
+ background:#214b9a;
+ transform:rotate(35deg);
+ bottom:-25px;right:-25px;
+}
+.painting .p3{
+ position:absolute;
+ width:100px;height:100px;
+ border-radius:50%;
+ background:#f2ce4d;
+ right:30px;top:135px;
+}
+.painting .p4{
+ position:absolute;
+ width:12px;height:320px;
+ background:#151515;
+ left:145px;top:20px;
+}
+.painting .p5{
+ position:absolute;
+ width:280px;height:9px;
+ background:#151515;
+ top:210px;left:10px;
+}
+
+/* SLIDE 4 */
+
+.principles{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+ margin-top:45px;
+}
+
+.principle{
+ min-height:310px;
+ padding:25px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff04);
+ border:1px solid #ffffff1d;
+ position:relative;
+ overflow:hidden;
+ transition:.4s;
+}
+.principle:hover{
+ transform:translateY(-10px);
+ border-color:#ffffff66;
+}
+
+.principle .number{
+ font-size:10px;
+ letter-spacing:3px;
+ color:#a5a0ae;
+}
+
+.principle h3{margin-top:28px}
+.principle p{
+ color:#aaa8b3;
+ font-size:12px;
+ line-height:1.8;
+ margin-top:12px;
+}
+
+.principle-art{
+ height:120px;
+ margin-top:25px;
+ position:relative;
+ overflow:hidden;
+}
+
+.color-art{
+ width:110px;height:110px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#ff477e,#ffbd57);
+ position:absolute;
+ left:30px;
+ box-shadow:30px 10px 60px #ff477e55;
+}
+.geometry-art{
+ width:95px;height:95px;
+ background:#537dff;
+ transform:rotate(30deg);
+ position:absolute;
+ left:50px;top:10px;
+ box-shadow:45px 20px 0 #ff477e;
+}
+.lines-art{
+ position:absolute;
+ width:180px;height:8px;
+ background:var(--yellow);
+ top:25px;left:10px;
+ transform:rotate(25deg);
+ box-shadow:0 30px 0 var(--pink),0 60px 0 var(--blue);
+}
+
+/* SLIDE 5 */
+
+.mondrian-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+
+.mondrian-art{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-height:430px;
+}
+
+.mondrian-grid{
+ width:min(370px,90%);
+ height:370px;
+ display:grid;
+ grid-template-columns:1.2fr .8fr .65fr;
+ grid-template-rows:1fr .8fr 1.2fr;
+ gap:9px;
+ background:#111;
+ padding:9px;
+ box-shadow:0 30px 90px #0008;
+ transform:rotate(-3deg);
+ transition:.5s;
+}
+.mondrian-grid:hover{transform:rotate(0) scale(1.04)}
+.mondrian-grid div{background:#eae7df}
+.mondrian-grid .mr{background:#ed3d32}
+.mondrian-grid .mb{background:#234d9b}
+.mondrian-grid .my{background:#f2cd3d}
+.mondrian-grid .wide{grid-column:span 2}
+.mondrian-grid .tall{grid-row:span 2}
+
+/* SLIDE 6 */
+
+.application-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+
+.application-list{
+ display:grid;
+ gap:12px;
+ margin-top:30px;
+}
+
+.application{
+ padding:20px;
+ background:#ffffff08;
+ border:1px solid #ffffff1c;
+ transition:.3s;
+}
+.application:hover{
+ border-color:#ff8caa;
+ transform:translateX(7px);
+}
+
+.application .small{
+ font-size:9px;
+ letter-spacing:3px;
+ color:#ff8aab;
+}
+.application h3{font-size:19px;margin-top:9px}
+.application p{
+ color:#aaa8b3;
+ font-size:11px;
+ line-height:1.8;
+ margin-top:7px;
+}
+
+.application-art{
+ height:430px;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 30% 30%,#ff477e45,transparent 40%),
+ radial-gradient(circle at 70% 80%,#537dff55,transparent 40%),
+ #14121b;
+}
+
+.app-shape1{
+ position:absolute;
+ width:230px;height:230px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#ff477e,#ff9d45);
+ top:35px;left:35px;
+}
+.app-shape2{
+ position:absolute;
+ width:175px;height:175px;
+ background:linear-gradient(135deg,#537dff,#a77bff);
+ border-radius:50%;
+ bottom:25px;right:20px;
+ mix-blend-mode:screen;
+}
+.app-shape3{
+ position:absolute;
+ width:160px;height:160px;
+ background:#f9d75b;
+ transform:rotate(35deg);
+ top:170px;right:70px;
+ mix-blend-mode:screen;
+}
+
+/* SLIDE 7 */
+
+.artist-cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+ margin-top:35px;
+}
+
+.artist-card{
+ background:#ffffff09;
+ border:1px solid #ffffff20;
+ padding:24px;
+ min-height:290px;
+ transition:.4s;
+}
+.artist-card:hover{transform:translateY(-8px);background:#ffffff12}
+.artist-card .artist-no{
+ color:var(--pink);
+ font-size:10px;
+ letter-spacing:3px;
+}
+.artist-card h3{margin-top:22px;font-size:22px}
+.artist-card p{
+ font-size:12px;
+ color:#aaa8b3;
+ line-height:1.8;
+ margin-top:12px;
+}
+.artist-symbol{
+ height:100px;
+ margin-top:20px;
+ position:relative;
+ overflow:hidden;
+}
+.symbol-a{
+ width:90px;height:90px;
+ border-radius:50%;
+ background:conic-gradient(#ff477e,#f9d75b,#537dff,#ff477e);
+}
+.symbol-b{
+ width:80px;height:80px;
+ background:#08080c;
+ border:10px solid white;
+ position:absolute;top:0;left:25px;
+}
+.symbol-c{
+ width:100px;height:100px;
+ background:linear-gradient(135deg,#ff477e,#a77bff);
+ transform:rotate(45deg);
+}
+
+/* SLIDE 8 */
+
+.design-collage{
+ display:grid;
+ grid-template-columns:1.1fr .9fr 1fr;
+ grid-template-rows:190px 190px;
+ gap:12px;
+ margin-top:35px;
+}
+.collage-item{
+ position:relative;
+ overflow:hidden;
+ padding:20px;
+ background:#18151f;
+ border:1px solid #ffffff1c;
+}
+.collage-item:first-child{
+ grid-row:span 2;
+ background:linear-gradient(145deg,#48204c,#17121f);
+}
+.collage-item:nth-child(2){background:linear-gradient(145deg,#122e52,#15121d)}
+.collage-item:nth-child(3){background:linear-gradient(145deg,#51301e,#17121d)}
+.collage-item:nth-child(4){background:linear-gradient(145deg,#3e2049,#17121d)}
+.collage-item:nth-child(5){background:linear-gradient(145deg,#1a3b38,#17121d)}
+
+.collage-item h3{
+ font-size:19px;
+ position:relative;
+ z-index:2;
+}
+.collage-item span{
+ font-size:9px;
+ color:#ccc;
+ letter-spacing:3px;
+ position:relative;
+ z-index:2;
+}
+.collage-shape{
+ position:absolute;
+ width:140px;height:140px;
+ border-radius:50%;
+ right:-20px;bottom:-35px;
+ background:linear-gradient(135deg,#ff477e,#ffb54b);
+}
+.collage-item:nth-child(2) .collage-shape{
+ background:linear-gradient(135deg,#537dff,#a77bff);
+ border-radius:10px;
+ transform:rotate(35deg);
+}
+.collage-item:nth-child(3) .collage-shape{
+ background:linear-gradient(135deg,#f9d75b,#ff8743);
+ border-radius:0;
+ transform:rotate(45deg);
+}
+.collage-item:nth-child(4) .collage-shape{
+ background:linear-gradient(135deg,#a77bff,#ff477e);
+}
+.collage-item:nth-child(5) .collage-shape{
+ background:linear-gradient(135deg,#4bd9c1,#537dff);
+ border-radius:10px;
+}
+
+/* SLIDE 9 */
+
+.future-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+.future-visual{
+ min-height:420px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(circle,#382052,#12101a 65%,transparent);
+}
+.future-orb{
+ width:230px;height:230px;
+ border-radius:50%;
+ background:conic-gradient(#ff477e,#f9d75b,#537dff,#a77bff,#ff477e);
+ animation:rotate 20s linear infinite;
+ box-shadow:0 0 100px #a77bff35;
+}
+.future-orb:after{
+ content:"";
+ display:block;
+ position:absolute;
+ width:90px;height:90px;
+ margin:70px;
+ background:#15121d;
+ border-radius:50%;
+}
+.future-ring{
+ position:absolute;
+ width:310px;height:310px;
+ border:1px solid #ffffff50;
+ border-radius:50%;
+ transform:rotateX(65deg);
+}
+.future-text-list{
+ display:grid;
+ gap:13px;
+ margin-top:25px;
+}
+.future-text-list div{
+ border-bottom:1px solid #ffffff1c;
+ padding:13px 0;
+ font-size:12px;
+ color:#d4d1db;
+}
+
+/* SLIDE 10 */
+
+.final{
+ text-align:center;
+ max-width:1000px;
+ margin:auto;
+}
+.final-art{
+ height:155px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.final-art .shape{
+ width:100px;height:100px;
+ background:conic-gradient(#ff477e,#ffb44b,#f9d75b,#537dff,#a77bff,#ff477e);
+ border-radius:30%;
+ transform:rotate(45deg);
+ box-shadow:0 0 90px #a77bff55;
+ animation:float 5s infinite ease-in-out;
+}
+.final h2{font-size:clamp(55px,10vw,120px)}
+.final-description{
+ max-width:650px;
+ margin:25px auto;
+ color:#aaa8b3;
+ font-size:13px;
+ line-height:1.9;
+}
+.members{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+.member{
+ border:1px solid #ffffff35;
+ padding:13px 21px;
+ border-radius:50px;
+ font-size:11px;
+ transition:.3s;
+}
+.member:hover{
+ background:linear-gradient(90deg,#ff477e,#a77bff);
+ border-color:transparent;
+}
+.sources{
+ font-size:10px;
+ color:#777580;
+ line-height:2;
+ margin-top:25px;
+}
+.sources a{color:#c4a7ff;text-decoration:none}
+.sources a:hover{text-decoration:underline}
+
+/* NAVIGATION */
+
+.footer{
+ position:fixed;
+ z-index:100;
+ left:0;bottom:0;
+ width:100%;
+ height:65px;
+ padding:0 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#09090dd9;
+ backdrop-filter:blur(25px);
+ border-top:1px solid #ffffff1a;
+}
+.progress{
+ position:absolute;
+ top:0;left:0;
+ height:2px;
+ width:10%;
+ background:linear-gradient(90deg,#ff477e,#ffbd57,#537dff);
+ transition:width .5s;
+}
+.nav-button{
+ color:#ddd;
+ background:transparent;
+ border:0;
+ cursor:pointer;
+ font-size:10px;
+ letter-spacing:2px;
+ padding:12px;
+ transition:.2s;
+}
+.nav-button:hover{color:var(--pink)}
+.counter{
+ color:#777580;
+ font-size:11px;
+ letter-spacing:3px;
+}
+.counter b{color:var(--white)}
+.fullscreen{
+ border:1px solid #ffffff30;
+ background:#ffffff08;
+ color:#ddd;
+ padding:9px 14px;
+ border-radius:30px;
+ cursor:pointer;
+ font-size:9px;
+}
+.fullscreen:hover{border-color:var(--pink)}
+
+.dots{
+ position:fixed;
+ right:22px;
+ top:50%;
+ transform:translateY(-50%);
+ z-index:100;
+ display:grid;
+ gap:12px;
+}
+.dot{
+ width:6px;height:6px;
+ border-radius:50%;
+ background:#666;
+ cursor:pointer;
+ transition:.3s;
+}
+.dot.active{
+ background:var(--pink);
+ transform:scale(1.7);
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-15px)}
+}
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+ .slide{padding:90px 7% 85px}
+ .two-col,.mondrian-layout,.application-layout,.future-layout{
+  grid-template-columns:1fr;
+  gap:20px;
+ }
+ .art-panel{min-height:300px}
+ .principles,.artist-cards{grid-template-columns:1fr 1fr}
+ .design-collage{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .collage-item{min-height:160px}
+ .collage-item:first-child{grid-row:auto}
+ .dots{display:none}
+ .application-art,.future-visual{min-height:300px}
+}
+
+@media(max-width:520px){
+ .header-center,.header-right{display:none}
+ .principles,.artist-cards{grid-template-columns:1fr}
+ .design-collage{grid-template-columns:1fr}
+ .slide{padding:85px 6% 80px}
+ .footer{padding:0 3%}
+ .nav-button{font-size:8px}
+ .counter{font-size:9px}
+ .fullscreen{padding:8px}
+ .question-art{opacity:.3}
+ .cover-art{height:170px}
+ .cover-art .sphere{width:120px;height:120px}
+ .cover-art .sphere:after{width:55px;height:55px;margin:32px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div class="glow three"></div>
+<div class="grain"></div>
+
+<header class="header">
+ <div class="logo">ABSTR<span>ACT</span>.</div>
+ <div class="header-center">A DIGITAL ART EXPERIENCE</div>
+ <div class="header-right">VOL. 01 / 2026</div>
+</header>
+
+<main>
+
+<!-- 01 COVER -->
+<section class="slide active">
+ <div class="content cover">
+  <div class="eyebrow reveal">A NEW WAY TO SEE THE WORLD</div>
+  <h1 class="reveal delay1">ART IS<br><span class="gradient">EVERYWHERE.</span></h1>
+
+  <div class="cover-art reveal delay2">
+   <div class="ring"></div>
+   <div class="sphere"></div>
+  </div>
+
+  <p class="cover-sub reveal delay3">
+   Абстракціонізм навколо нас.
+   Мистецтво, яке вийшло за межі полотна
+   та стало частиною сучасного життя.
+  </p>
+
+  <div class="cover-tag reveal delay4">ART · COLOUR · DESIGN · IDEAS</div>
+ </div>
+</section>
+
+<!-- 02 IDEA -->
+<section class="slide">
+ <div class="content question">
+  <div class="eyebrow reveal">01 — THE CONCEPT</div>
+  <div class="huge reveal delay1">WHAT?</div>
+  <h2 class="reveal delay2">
+   А якщо мистецтво<br>
+   може існувати <span class="gradient">без предметів?</span>
+  </h2>
+  <p class="description reveal delay3">
+   Абстракціонізм — напрям мистецтва, що відмовляється
+   від точного зображення реальних об'єктів.
+   Його основна мова — кольори, лінії, геометричні форми
+   та композиції, які передають емоції й ідеї.
+  </p>
+  <div class="question-art reveal delay4">
+   <div class="q1"></div>
+   <div class="q2"></div>
+   <div class="q3"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 03 HISTORY -->
+<section class="slide">
+ <div class="content two-col">
+  <div>
+   <div class="eyebrow reveal">02 — THE REVOLUTION</div>
+   <h2 class="reveal delay1">
+    Коли світ<br>
+    змінив <span class="gradient">правила.</span>
+   </h2>
+   <div class="line reveal delay2"></div>
+   <p class="description reveal delay2">
+    На початку XX століття художники почали
+    відходити від традиційного зображення реальності.
+    Вони шукали нову мову мистецтва — вільну від
+    звичних предметів і сюжетів.
+   </p>
+   <p class="description reveal delay3">
+    Так виник абстракціонізм, у якому головними
+    стали форма, колір, ритм і внутрішнє відчуття.
+   </p>
+  </div>
+
+  <div class="art-panel reveal delay2">
+   <div class="painting">
+    <div class="p1"></div>
+    <div class="p2"></div>
+    <div class="p3"></div>
+    <div class="p4"></div>
+    <div class="p5"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 04 ELEMENTS -->
+<section class="slide">
+ <div class="content">
+  <div class="eyebrow reveal">03 — THE VISUAL LANGUAGE</div>
+  <h2 class="reveal delay1">
+   Мистецтво з <span class="gradient">трьох елементів.</span>
+  </h2>
+  <p class="description reveal delay2">
+   Саме ці інструменти допомагають створювати
+   абстрактні композиції та передавати настрій.
+  </p>
+
+  <div class="principles">
+   <div class="principle reveal delay1">
+    <div class="number">01 / COLOUR</div>
+    <h3>Колір</h3>
+    <p>Формує атмосферу, викликає емоції та створює контраст.</p>
+    <div class="principle-art">
+     <div class="color-art"></div>
+    </div>
+   </div>
+
+   <div class="principle reveal delay2">
+    <div class="number">02 / GEOMETRY</div>
+    <h3>Форма</h3>
+    <p>Кола, квадрати, трикутники та інші геометричні елементи.</p>
+    <div class="principle-art">
+     <div class="geometry-art"></div>
+    </div>
+   </div>
+
+   <div class="principle reveal delay3">
+    <div class="number">03 / MOVEMENT</div>
+    <h3>Ритм</h3>
+    <p>Лінії та повторення форм створюють відчуття руху й динаміки.</p>
+    <div class="principle-art">
+     <div class="lines-art"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 05 MONDRIAN -->
+<section class="slide">
+ <div class="content mondrian-layout">
+  <div>
+   <div class="eyebrow reveal">04 — GEOMETRIC ART</div>
+   <h2 class="reveal delay1">
+    Простота,<br>
+    яка стала <span class="gradient">легендою.</span>
+   </h2>
+   <p class="description reveal delay2">
+    Піт Мондріан — один із найвідоміших представників
+    абстрактного мистецтва. Його композиції побудовані
+    на вертикальних і горизонтальних лініях,
+    прямокутниках та основних кольорах.
+   </p>
+   <p class="description reveal delay3">
+    Його творчість довела, що навіть мінімальна
+    кількість елементів може створити сильний
+    візуальний образ.
+   </p>
+   <div class="line reveal delay4"></div>
+   <div class="eyebrow reveal delay4">PIET MONDRIAN · DE STIJL</div>
+  </div>
+
+  <div class="mondrian-art reveal delay2">
+   <div class="mondrian-grid">
+    <div class="mr"></div>
+    <div class="my"></div>
+    <div class="mb"></div>
+    <div class="wide"></div>
+    <div class="mb tall"></div>
+    <div class="mr"></div>
+    <div class="my"></div>
+    <div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 06 EVERYDAY -->
+<section class="slide">
+ <div class="content application-layout">
+  <div>
+   <div class="eyebrow reveal">05 — ART IN REAL LIFE</div>
+   <h2 class="reveal delay1">
+    Це ближче,<br>
+    ніж здається<span class="gradient">.</span>
+   </h2>
+   <p class="description reveal delay2">
+    Абстракціонізм давно вийшов за межі музеїв.
+    Його принципи використовують у звичайному
+    міському просторі та побуті.
+   </p>
+
+   <div class="application-list">
+    <div class="application reveal delay2">
+     <div class="small">01 / ARCHITECTURE</div>
+     <h3>Архітектура</h3>
+     <p>Незвичайні фасади, геометричні конструкції та сучасні будівлі.</p>
+    </div>
+    <div class="application reveal delay3">
+     <div class="small">02 / INTERIOR</div>
+     <h3>Інтер'єр</h3>
+     <p>Картини, меблі, декор та кольорові композиції.</p>
+    </div>
+    <div class="application reveal delay4">
+     <div class="small">03 / URBAN SPACE</div>
+     <h3>Місто</h3>
+     <p>Мурали, скульптури, плакати та оформлення громадських просторів.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="application-art reveal delay2">
+   <div class="app-shape1"></div>
+   <div class="app-shape2"></div>
+   <div class="app-shape3"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 07 ARTISTS -->
+<section class="slide">
+ <div class="content">
+  <div class="eyebrow reveal">06 — THE PIONEERS</div>
+  <h2 class="reveal delay1">
+   Люди, які <span class="gradient">змінили мистецтво.</span>
+  </h2>
+  <p class="description reveal delay2">
+   Творці, чиї ідеї сформували нове бачення художнього світу.
+  </p>
+
+  <div class="artist-cards">
+   <div class="artist-card reveal delay1">
+    <div class="artist-no">01 / EXPRESSION</div>
+    <h3>Василь<br>Кандинський</h3>
+    <p>
+     Один із піонерів абстракціонізму.
+     Досліджував зв'язок між музикою,
+     кольором та емоціями.
+    </p>
+    <div class="artist-symbol">
+     <div class="symbol-a"></div>
+    </div>
+   </div>
+
+   <div class="artist-card reveal delay2">
+    <div class="artist-no">02 / SUPREMATISM</div>
+    <h3>Казимир<br>Малевич</h3>
+    <p>
+     Засновник супрематизму.
+     Його «Чорний квадрат» став
+     одним із символів авангарду.
+    </p>
+    <div class="artist-symbol">
+     <div class="symbol-b"></div>
+    </div>
+   </div>
+
+   <div class="artist-card reveal delay3">
+    <div class="artist-no">03 / DE STIJL</div>
+    <h3>Піт<br>Мондріан</h3>
+    <p>
+     Розвивав геометричну абстракцію,
+     використовуючи прямі лінії
+     та основні кольори.
+    </p>
+    <div class="artist-symbol">
+     <div class="symbol-c"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 08 DESIGN -->
+<section class="slide">
+ <div class="content">
+  <div class="eyebrow reveal">07 — MODERN DESIGN</div>
+  <h2 class="reveal delay1">
+   Від мистецтва<br>
+   <span class="gradient-blue">до стилю життя.</span>
+  </h2>
+  <p class="description reveal delay2">
+   Сьогодні абстрактні принципи стали важливою частиною
+   візуальної культури.
+  </p>
+
+  <div class="design-collage">
+   <div class="collage-item reveal delay1">
+    <span>01 / FASHION</span>
+    <h3>Мода</h3>
+    <div class="collage-shape"></div>
+   </div>
+   <div class="collage-item reveal delay2">
+    <span>02 / DIGITAL</span>
+    <h3>Графіка</h3>
+    <div class="collage-shape"></div>
+   </div>
+   <div class="collage-item reveal delay3">
+    <span>03 / SPACE</span>
+    <h3>Інтер'єр</h3>
+    <div class="collage-shape"></div>
+   </div>
+   <div class="collage-item reveal delay2">
+    <span>04 / BRANDING</span>
+    <h3>Реклама</h3>
+    <div class="collage-shape"></div>
+   </div>
+   <div class="collage-item reveal delay3">
+    <span>05 / ARCHITECTURE</span>
+    <h3>Архітектура</h3>
+    <div class="collage-shape"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 09 FUTURE -->
+<section class="slide">
+ <div class="content future-layout">
+  <div>
+   <div class="eyebrow reveal">08 — THE NEXT CHAPTER</div>
+   <h2 class="reveal delay1">
+    Майбутнє<br>
+    без <span class="gradient">кордонів.</span>
+   </h2>
+   <p class="description reveal delay2">
+    Абстракціонізм продовжує розвиватися у цифровому світі.
+    Його ідеї використовують у 3D-графіці, анімації,
+    комп'ютерному дизайні та генеративному мистецтві.
+   </p>
+
+   <div class="future-text-list reveal delay3">
+    <div>✦ Цифрові художні композиції</div>
+    <div>✦ 3D-моделювання та анімація</div>
+    <div>✦ Генеративний та інтерактивний дизайн</div>
+    <div>✦ Віртуальні художні простори</div>
+   </div>
+  </div>
+
+  <div class="future-visual reveal delay2">
+   <div class="future-ring"></div>
+   <div class="future-orb"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 FINAL -->
+<section class="slide">
+ <div class="content final">
+  <div class="eyebrow reveal">THE END — BUT NOT THE LIMIT</div>
+
+  <div class="final-art reveal delay1">
+   <div class="shape"></div>
+  </div>
+
+  <h2 class="reveal delay2">
+   ART HAS<br>
+   <span class="gradient">NO LIMITS.</span>
+  </h2>
+
+  <p class="final-description reveal delay3">
+   Абстракціонізм навчив нас бачити красу не лише
+   у реалістичних зображеннях. Він перетворив кольори,
+   лінії та форми на самостійну мову мистецтва.
+   І сьогодні ця мова оточує нас усюди.
+  </p>
+
+  <div class="line reveal delay3" style="margin:25px auto"></div>
+
+  <div class="eyebrow reveal delay3">ПРОЄКТ ВИКОНАЛИ</div>
+
+  <div class="members reveal delay4">
+   <div class="member">Твердушка Богдан</div>
+   <div class="member">Ткачук Влад</div>
+   <div class="member">Косташ Кірілл</div>
+  </div>
+
+  <div class="sources reveal delay4">
+   ДЖЕРЕЛА<br>
+   <a href="https://www.tate.org.uk/art/art-terms/a/abstract-art" target="_blank">Tate — Abstract Art</a> ·
+   <a href="https://www.moma.org/collection/" target="_blank">MoMA — Collection</a> ·
+   <a href="https://www.guggenheim.org/" target="_blank">Guggenheim Museum</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+
+<div class="dots" id="dots"></div>
+
+<footer class="footer">
+ <div class="progress" id="progress"></div>
+
+ <button class="nav-button" onclick="previousSlide()">← BACK</button>
+
+ <div style="display:flex;align-items:center;gap:17px">
+  <div class="counter"><b id="number">01</b> / 10</div>
+  <button class="fullscreen" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>
+ </div>
+
+ <button class="nav-button" onclick="nextSlide()">NEXT →</button>
+</footer>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dotsBox=document.getElementById('dots');
+const progress=document.getElementById('progress');
+const number=document.getElementById('number');
+
+let current=0;
+let locked=false;
+
+slides.forEach((slide,index)=>{
+ const dot=document.createElement('div');
+ dot.className='dot'+(index===0?' active':'');
+ dot.title='Slide '+(index+1);
+ dot.addEventListener('click',()=>goTo(index));
+ dotsBox.appendChild(dot);
+});
+
+function goTo(index){
+ if(locked || index===current || index<0 || index>=slides.length)return;
+
+ locked=true;
+
+ slides[current].classList.remove('active');
+ dotsBox.children[current].classList.remove('active');
+
+ current=index;
+
+ slides[current].scrollTop=0;
+ slides[current].classList.add('active');
+ dotsBox.children[current].classList.add('active');
+
+ number.textContent=String(current+1).padStart(2,'0');
+ progress.style.width=((current+1)/slides.length*100)+'%';
+
+ setTimeout(()=>locked=false,700);
+}
+
+function nextSlide(){
+ goTo(Math.min(current+1,slides.length-1));
+}
+
+function previousSlide(){
+ goTo(Math.max(current-1,0));
+}
+
+document.addEventListener('keydown',event=>{
+ if(['ArrowRight','PageDown'].includes(event.key)){
+  event.preventDefault();
+  nextSlide();
+ }
+ if(['ArrowLeft','PageUp'].includes(event.key)){
+  event.preventDefault();
+  previousSlide();
+ }
+ if(event.key==='Home')goTo(0);
+ if(event.key==='End')goTo(slides.length-1);
+});
+
+function toggleFullscreen(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.();
+ }else{
+  document.exitFullscreen?.();
+ }
+}
+
+let startX=0;
+
+document.addEventListener('touchstart',event=>{
+ startX=event.changedTouches[0].screenX;
+},{passive:true});
+
+document.addEventListener('touchend',event=>{
+ const delta=event.changedTouches[0].screenX-startX;
+ if(Math.abs(delta)>90){
+  delta<0?nextSlide():previousSlide();
+ }
+},{passive:true});
+
+progress.style.width='10%';
+</script>
+
+</body>
+</html>
